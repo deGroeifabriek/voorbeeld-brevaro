@@ -1,0 +1,297 @@
+---
+// Brevaro Accountants: fictief voorbeeldkantoor, klassiek ontwerp van Stimpy (stimpy.be/boekhouders).
+const diensten = [
+  { t: 'Boekhouding', d: 'Wij verwerken je aankopen, verkopen en bankverrichtingen. Jij houdt altijd zicht op je cijfers.', i: 'M4 5h16v14H4zM4 10h16M9 5v14' },
+  { t: 'Btw-aangiftes', d: 'Per maand of per kwartaal, altijd op tijd ingediend. Ook je jaarlijkse klantenlisting en intracommunautaire opgave.', i: 'M6 3h9l3 3v15H6zM9 12h6M9 16h6M9 8h3' },
+  { t: 'Jaarrekening', d: 'Voor je vennootschap maken we de jaarrekening op en leggen we ze neer bij de Nationale Bank.', i: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
+  { t: 'Personenbelasting', d: 'We vullen je aangifte in en controleren elk jaar of je niets laat liggen aan aftrekposten.', i: 'M12 3a4 4 0 1 1 0 8a4 4 0 0 1 0-8zM4 21c0-4 4-6 8-6s8 2 8 6' },
+  { t: 'Fiscaal advies', d: 'Loon of dividend, een bedrijfswagen of een investering: we rekenen de keuzes voor je door.', i: 'M3 12h4l3-8l4 16l3-8h4' },
+  { t: 'Starten als zelfstandige', d: 'Ondernemingsnummer, btw-nummer, sociaal verzekeringsfonds: we zetten alles met je op een rij.', i: 'M5 19l7-14l7 14M8 13h8' },
+];
+const stappen = [
+  { t: 'Kennismaking', d: 'Een gesprek van een half uur, op kantoor of online. We bekijken je situatie en wat je nodig hebt.' },
+  { t: 'Voorstel', d: 'Je krijgt een duidelijk voorstel met een vaste prijs per maand. Geen verrassingen achteraf.' },
+  { t: 'Opstart', d: 'We nemen je dossier over van je vorige boekhouder en zetten de koppeling met je bank klaar.' },
+  { t: 'Opvolging', d: 'Je hebt één vast aanspreekpunt en krijgt elk kwartaal een helder overzicht van je cijfers.' },
+];
+const vragen = [
+  { v: 'Wanneer moet mijn btw-aangifte binnen?', a: 'Geef je per kwartaal aan, dan heb je tijd tot de 25e van de maand na het kwartaal. Geef je per maand aan, dan is dat de 20e van de volgende maand. Valt die datum in het weekend, dan schuift hij op.' },
+  { v: 'Moet ik btw aanrekenen als ik klein begin?', a: 'Niet altijd. Blijft je omzet onder 25.000 euro per jaar, dan kun je meestal kiezen voor de vrijstellingsregeling. Je rekent dan geen btw aan, maar trekt ook niets af. We bekijken samen wat voor jou voordeliger is.' },
+  { v: 'Welke kosten mag ik inbrengen?', a: 'Kosten die je maakt voor je beroep, in het jaar dat je ze betaalt en die je kan bewijzen. Sommige kosten mag je volledig inbrengen, andere maar voor een deel, zoals restaurantkosten of je wagen.' },
+  { v: 'Wat kost een boekhouder bij jullie?', a: 'Dat hangt af van je situatie: een eenmanszaak in bijberoep vraagt minder werk dan een vennootschap met personeel. Na de kennismaking krijg je een vaste prijs per maand.' },
+  { v: 'Kan ik overstappen in de loop van het jaar?', a: 'Ja. We nemen contact op met je huidige boekhouder en zorgen dat het dossier volledig wordt overgedragen.' },
+];
+const gemeenten = ['Hasselt', 'Genk', 'Sint-Truiden', 'Diepenbeek', 'Zonhoven', 'Herk-de-Stad', 'Alken', 'Bilzen', 'Tongeren', 'Houthalen-Helchteren'];
+---
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brevaro Accountants (fictief voorbeeld) | Boekhouder in Hasselt en Limburg</title>
+<meta name="description" content="Fictief voorbeeldontwerp van Stimpy: klassieke website voor een boekhoudkantoor voor zelfstandigen, vrije beroepen en kmo's in Limburg.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0F2B46">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap">
+<style is:global>
+:root{--navy:#0F2B46;--navy-d:#0A1E31;--blauw:#1F5C99;--goud:#C9A227;--licht:#F3F5F8;--lijn:#DCE2E9;--tekst:#1B2430;--grijs:#5B6675;--wit:#FFFFFF;--h:'Archivo',Arial,sans-serif;--b:'Public Sans',Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.65 var(--b);color:var(--tekst);background:var(--wit);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--h);margin:0;letter-spacing:-.01em;color:var(--navy)}
+p{margin:0}
+a{color:inherit}
+.w{width:min(1200px,100% - 48px);margin-inline:auto}
+.top{background:var(--navy-d);color:#C8D3DF;font-size:14px}
+.top .w{display:flex;justify-content:space-between;gap:16px;padding:9px 0;flex-wrap:wrap}
+.top span{display:inline-flex;gap:22px;flex-wrap:wrap}
+.hdr{position:sticky;top:0;z-index:10;background:var(--wit);border-bottom:1px solid var(--lijn)}
+.hdr .w{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo b{display:grid;place-items:center;width:40px;height:40px;background:var(--navy);color:var(--goud);font:700 20px/1 var(--h)}
+.logo span{font:700 21px/1.1 var(--h);color:var(--navy)}
+.logo small{display:block;font:500 11px/1.2 var(--b);letter-spacing:.16em;color:var(--grijs)}
+nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-weight:500;font-size:15px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--blauw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:4px;background:var(--goud);color:var(--navy-d);font:600 16px/1 var(--b);text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#D9B43A}
+.btn.ln{background:transparent;color:var(--wit);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.btn.ln:hover{background:rgba(255,255,255,.08)}
+.btn.nv{background:var(--navy);color:var(--wit)}
+.btn.nv:hover{background:var(--blauw)}
+.hero{background:var(--navy);color:var(--wit);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-180px;top:-120px;width:620px;height:620px;border:90px solid rgba(255,255,255,.035);border-radius:50%}
+.hero .w{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;padding:96px 0 104px;position:relative;z-index:1}
+.eb{font:600 13px/1 var(--b);letter-spacing:.18em;text-transform:uppercase;color:var(--goud)}
+.hero h1{color:var(--wit);font-size:clamp(38px,4.6vw,58px);line-height:1.08;margin:18px 0 22px}
+.hero p{font-size:19px;color:#D3DCE6;max-width:560px}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.kaart{background:var(--wit);color:var(--tekst);padding:34px;border-top:4px solid var(--goud);box-shadow:0 30px 60px -25px rgba(0,0,0,.45);align-self:center}
+.kaart h2{font-size:22px;margin-bottom:18px}
+.vink{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.vink li{display:grid;grid-template-columns:24px 1fr;gap:12px;font-size:16px}
+.vink li::before{content:"";width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--licht) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F5C99' stroke-width='3'%3E%3Cpath d='M6 12l4 4l8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+.kaart .btn{width:100%;margin-top:26px}
+.balk{background:var(--licht);border-bottom:1px solid var(--lijn)}
+.balk .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.balk div{padding:30px 24px;border-left:1px solid var(--lijn)}
+.balk div:first-child{border-left:0;padding-left:0}
+.balk strong{display:block;font:700 18px/1.3 var(--h);color:var(--navy)}
+.balk span{font-size:15px;color:var(--grijs)}
+.sec{padding:104px 0}
+.kop{max-width:680px;margin-bottom:52px}
+.kop h2{font-size:clamp(30px,3.2vw,42px);line-height:1.15;margin-top:14px}
+.kop p{margin-top:16px;color:var(--grijs);font-size:18px}
+.kop .eb{color:var(--blauw)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.dienst{border:1px solid var(--lijn);padding:34px 30px;background:var(--wit);transition:border-color .2s,box-shadow .2s}
+.dienst:hover{border-color:var(--blauw);box-shadow:0 16px 40px -24px rgba(15,43,70,.45)}
+.dienst svg{width:44px;height:44px;padding:10px;background:var(--licht);color:var(--blauw);margin-bottom:22px}
+.dienst h3{font-size:21px;margin-bottom:10px}
+.dienst p{color:var(--grijs);font-size:16px}
+.alt{background:var(--licht)}
+.doel{background:var(--wit);padding:38px 32px;border-top:4px solid var(--navy)}
+.doel h3{font-size:22px;margin-bottom:12px}
+.doel p{color:var(--grijs);font-size:16px;margin-bottom:18px}
+.doel .vink li{font-size:15px}
+.stappen{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;border-top:1px solid var(--lijn)}
+.stap{padding:34px 28px 0 0;position:relative;counter-increment:s}
+.stap::before{content:counter(s,decimal-leading-zero);display:block;font:700 40px/1 var(--h);color:var(--goud);margin-bottom:18px}
+.stap h3{font-size:20px;margin-bottom:8px}
+.stap p{color:var(--grijs);font-size:16px}
+.band{background:var(--navy);color:var(--wit)}
+.band .w{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:64px 0;flex-wrap:wrap}
+.band h2{color:var(--wit);font-size:clamp(26px,2.6vw,34px);max-width:640px;line-height:1.2}
+.band p{color:#C8D3DF;margin-top:10px}
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:64px;align-items:start}
+details{border-bottom:1px solid var(--lijn)}
+details:first-of-type{border-top:1px solid var(--lijn)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font:600 19px/1.35 var(--h);color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 28px/1 var(--b);color:var(--blauw);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 40px 26px 0;color:var(--grijs);font-size:16px}
+.klein{font-size:14px;color:var(--grijs);margin-top:18px}
+.regio{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.tags span{padding:9px 16px;border:1px solid var(--lijn);background:var(--wit);font-size:15px;font-weight:500}
+.kaartje{aspect-ratio:4/3;background:var(--navy);position:relative;overflow:hidden}
+.kaartje svg{position:absolute;inset:0;width:100%;height:100%}
+.contact{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
+form{background:var(--wit);border:1px solid var(--lijn);padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+form .vol{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #C5CED8;border-radius:4px;background:var(--wit);color:var(--tekst)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blauw);outline-offset:1px}
+textarea{min-height:120px;resize:vertical}
+.melding{font-size:15px;color:var(--blauw);font-weight:600}
+.gegevens{background:var(--navy);color:#D3DCE6;padding:40px}
+.gegevens h3{color:var(--wit);font-size:22px;margin-bottom:24px}
+.gegevens dl{margin:0;display:grid;gap:18px}
+.gegevens dt{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--goud);font-weight:600}
+.gegevens dd{margin:4px 0 0;color:var(--wit)}
+footer{background:var(--navy-d);color:#9FB0C2;font-size:15px}
+footer .w{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding:64px 0 40px}
+footer h4{font:600 14px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--wit);margin:0 0 18px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--wit)}
+.onder{border-top:1px solid rgba(255,255,255,.1)}
+.onder .w{display:flex;justify-content:space-between;gap:16px;padding:22px 0;font-size:13px;grid-template-columns:none;flex-wrap:wrap}
+.menu-k{display:none}
+:focus-visible{outline:3px solid var(--goud);outline-offset:3px}
+@media (max-width:980px){
+  nav,.hdr .btn{display:none}
+  .menu-k{display:inline-flex;min-height:44px;padding:0 16px;border:1px solid var(--lijn);border-radius:4px;align-items:center;font-weight:600;font-size:15px;background:var(--wit)}
+  .hero .w,.faq,.regio,.contact{grid-template-columns:1fr;gap:40px}
+  .hero .w{padding:64px 0 72px}
+  .grid3{grid-template-columns:1fr 1fr}
+  .stappen{grid-template-columns:1fr 1fr;row-gap:24px}
+  .balk .w{grid-template-columns:1fr 1fr}
+  .balk div:nth-child(3){border-left:0;padding-left:0}
+  footer .w{grid-template-columns:1fr 1fr}
+  footer .w > div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .top{display:none}
+  .grid3,.stappen{grid-template-columns:1fr}
+  .balk .w{grid-template-columns:1fr}
+  .balk div{border-left:0;padding:18px 0;border-top:1px solid var(--lijn)}
+  .balk div:first-child{border-top:0}
+  .sec{padding:72px 0}
+  form{grid-template-columns:1fr;padding:26px}
+  .kaart,.gegevens{padding:28px}
+  footer .w{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><span><span>011 00 00 00</span><span>info@brevaro.example</span></span><span>Maandag tot vrijdag, 8u30 tot 17u30</span></div></div>
+<header class="hdr"><div class="w">
+  <a class="logo" href="#"><b>B</b><span>Brevaro<small>ACCOUNTANTS</small></span></a>
+  <nav aria-label="Hoofdmenu"><ul><li><a href="#diensten">Diensten</a></li><li><a href="#voor-wie">Voor wie</a></li><li><a href="#werkwijze">Werkwijze</a></li><li><a href="#vragen">Vragen</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+  <a class="btn nv" href="#contact">Afspraak maken</a>
+  <a class="menu-k" href="#contact">Menu</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="w">
+  <div>
+    <span class="eb">Boekhoudkantoor in Hasselt</span>
+    <h1>Je boekhouding in vaste handen, het hele jaar door</h1>
+    <p>Brevaro begeleidt zelfstandigen, vrije beroepen en kmo's in heel Limburg. Correct, op tijd en met één vast aanspreekpunt dat je dossier door en door kent.</p>
+    <div class="acts"><a class="btn" href="#contact">Plan een kennismaking</a><a class="btn ln" href="#diensten">Bekijk onze diensten</a></div>
+  </div>
+  <aside class="kaart">
+    <h2>Waarom ondernemers voor Brevaro kiezen</h2>
+    <ul class="vink"><li>Vaste prijs per maand, vooraf afgesproken</li><li>Eén aanspreekpunt voor al je vragen</li><li>Digitaal samenwerken of op kantoor</li><li>Antwoord op je vraag binnen één werkdag</li></ul>
+    <a class="btn nv" href="#contact">Gratis kennismakingsgesprek</a>
+  </aside>
+</div></section>
+
+<div class="balk"><div class="w">
+  <div><strong>Vaste prijs</strong><span>Geen verrassingen achteraf</span></div>
+  <div><strong>Altijd op tijd</strong><span>Aangiftes vóór de deadline</span></div>
+  <div><strong>Digitaal</strong><span>Koppeling met je bank en facturen</span></div>
+  <div><strong>Lokaal</strong><span>Kantoor in Hasselt</span></div>
+</div></div>
+
+<section class="sec" id="diensten"><div class="w">
+  <div class="kop"><span class="eb">Diensten</span><h2>Alles voor je boekhouding en belastingen onder één dak</h2><p>Van je eerste factuur tot de jaarrekening van je vennootschap: wij nemen het cijferwerk over, jij focust op je zaak.</p></div>
+  <div class="grid3">
+    {diensten.map((d) => (
+      <article class="dienst">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d.i} /></svg>
+        <h3>{d.t}</h3><p>{d.d}</p>
+      </article>
+    ))}
+  </div>
+</div></section>
+
+<section class="sec alt" id="voor-wie"><div class="w">
+  <div class="kop"><span class="eb">Voor wie</span><h2>Begeleiding die past bij jouw situatie</h2></div>
+  <div class="grid3">
+    <article class="doel"><h3>Starters</h3><p>Je hebt een plan en veel vragen. Wij zetten de eerste stappen samen met jou.</p><ul class="vink"><li>Hoofdberoep of bijberoep</li><li>Btw-plichtig of vrijgesteld</li><li>Correct van bij je eerste factuur</li></ul></article>
+    <article class="doel"><h3>Vrije beroepen</h3><p>Arts, architect, advocaat of kinesist: je tijd gaat naar je patiënten en klanten.</p><ul class="vink"><li>Kennis van je beroepsregels</li><li>Beroepskosten optimaal ingebracht</li><li>Advies over een vennootschap</li></ul></article>
+    <article class="doel"><h3>Kmo's en vennootschappen</h3><p>Je wil weten wat je overhoudt en wat je zelf kunt uitkeren.</p><ul class="vink"><li>Kwartaaloverzicht van je cijfers</li><li>Jaarrekening en algemene vergadering</li><li>Loon of dividend doorgerekend</li></ul></article>
+  </div>
+</div></section>
+
+<section class="sec" id="werkwijze"><div class="w">
+  <div class="kop"><span class="eb">Werkwijze</span><h2>In vier stappen bij Brevaro</h2></div>
+  <div class="stappen">
+    {stappen.map((s) => (<div class="stap"><h3>{s.t}</h3><p>{s.d}</p></div>))}
+  </div>
+</div></section>
+
+<section class="band"><div class="w">
+  <div><h2>Overstappen van boekhouder? Wij regelen de overdracht.</h2><p>Ook in de loop van het boekjaar.</p></div>
+  <a class="btn" href="#contact">Plan een kennismaking</a>
+</div></section>
+
+<section class="sec" id="vragen"><div class="w faq">
+  <div class="kop" style="margin:0"><span class="eb">Veelgestelde vragen</span><h2>Snel antwoord op wat ondernemers ons vaak vragen</h2><p>Staat je vraag er niet bij? Neem gerust contact op.</p></div>
+  <div>
+    {vragen.map((q, i) => (<details open={i === 0}><summary>{q.v}</summary><p>{q.a}</p></details>))}
+    <p class="klein">Algemene informatie, nagekeken in december 2026. Je eigen situatie kan anders zijn.</p>
+  </div>
+</div></section>
+
+<section class="sec alt"><div class="w regio">
+  <div>
+    <div class="kop" style="margin:0"><span class="eb">Regio</span><h2>Boekhouder in Hasselt en heel Limburg</h2><p>Vanuit ons kantoor in Hasselt werken we voor ondernemers in de hele provincie. Liever digitaal? Dan maakt de afstand niet uit.</p></div>
+    <div class="tags">{gemeenten.map((g) => (<span>{g}</span>))}</div>
+  </div>
+  <div class="kaartje" aria-hidden="true">
+    <svg viewBox="0 0 400 300">
+      <defs><pattern id="p" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#2C4D6E"/></pattern></defs>
+      <rect width="400" height="300" fill="url(#p)"/>
+      <path d="M60 90 L150 60 L250 70 L340 110 L330 200 L250 245 L140 240 L70 190 Z" fill="#163A5C" stroke="#3A6286" stroke-width="2"/>
+      <g fill="#C9A227"><circle cx="190" cy="150" r="8"/><circle cx="265" cy="120" r="5"/><circle cx="130" cy="185" r="5"/><circle cx="250" cy="200" r="5"/></g>
+      <circle cx="190" cy="150" r="18" fill="none" stroke="#C9A227" stroke-width="2" opacity=".5"/>
+      <g fill="#FFFFFF" font-family="Public Sans, Arial" font-size="13" font-weight="600"><text x="204" y="146">Hasselt</text><text x="275" y="116">Genk</text><text x="70" y="205">Sint-Truiden</text><text x="258" y="218">Tongeren</text></g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="sec" id="contact"><div class="w">
+  <div class="kop"><span class="eb">Contact</span><h2>Plan een vrijblijvende kennismaking</h2><p>Laat je gegevens achter. We nemen binnen één werkdag contact met je op.</p></div>
+  <div class="contact">
+    <form>
+      <div><label for="n">Naam</label><input id="n" name="naam" autocomplete="name" required></div>
+      <div><label for="e">E-mailadres</label><input id="e" name="mail" type="email" autocomplete="email" required></div>
+      <div><label for="t">Telefoon</label><input id="t" name="tel" type="tel" autocomplete="tel"></div>
+      <div><label for="s">Ik ben</label><select id="s" name="situatie"><option>Starter of bijna starter</option><option>Zelfstandige in hoofdberoep</option><option>Vrij beroep</option><option>Vennootschap</option></select></div>
+      <div class="vol"><label for="b">Waarmee kunnen we je helpen?</label><textarea id="b" name="bericht"></textarea></div>
+      <div class="vol" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap"><button class="btn nv" type="submit">Verstuur je aanvraag</button><span class="melding" role="status"></span></div>
+    </form>
+    <aside class="gegevens">
+      <h3>Brevaro Accountants</h3>
+      <dl>
+        <div><dt>Adres</dt><dd>Voorbeeldstraat 1, 3500 Hasselt</dd></div>
+        <div><dt>Telefoon</dt><dd>011 00 00 00</dd></div>
+        <div><dt>E-mail</dt><dd>info@brevaro.example</dd></div>
+        <div><dt>Openingsuren</dt><dd>Maandag tot vrijdag, 8u30 tot 17u30<br>Op afspraak ook 's avonds</dd></div>
+        <div><dt>Ondernemingsnummer</dt><dd>BE 0000.000.000</dd></div>
+      </dl>
+    </aside>
+  </div>
+</div></section>
+</main>
+
+<footer>
+  <div class="w">
+    <div><a class="logo" href="#"><b>B</b><span style="color:#fff">Brevaro<small style="color:#9FB0C2">ACCOUNTANTS</small></span></a><p style="margin-top:18px;max-width:360px">Boekhouding, btw en fiscaal advies voor zelfstandigen, vrije beroepen en kmo's in Limburg.</p></div>
+    <div><h4>Diensten</h4><ul>{diensten.map((d) => (<li><a href="#diensten">{d.t}</a></li>))}</ul></div>
+    <div><h4>Contact</h4><ul><li>Voorbeeldstraat 1, 3500 Hasselt</li><li>011 00 00 00</li><li>info@brevaro.example</li><li><a href="#vragen">Veelgestelde vragen</a></li></ul></div>
+  </div>
+  <div class="onder"><div class="w"><span>Fictief kantoor, voorbeeldontwerp van Stimpy</span><span>Alle gegevens op deze pagina zijn voorbeelden</span></div></div>
+</footer>
+<script is:inline>
+document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();document.querySelector('.melding').textContent='Dit is een voorbeeld. Er is niets verstuurd.';});
+</script>
+</body>
+</html>
